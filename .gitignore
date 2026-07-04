@@ -1,0 +1,8 @@
+.next
+node_modules
+.env
+.env.local
+*.log
+*.tsbuildinfo
+.theme-frames
+theme.mp4
