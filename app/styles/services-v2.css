@@ -1,0 +1,29 @@
+/* Service explorer v2: detail-panel imagery + animated switching.
+   Extends the .service-explorer rules in globals.css (@layer pages). */
+@layer pages {
+  /* Sliding active indicator (motion layoutId) replaces instant bg swap. */
+  .service-explorer__list button { position: relative; transition: padding .3s ease, color .3s ease; }
+  .service-explorer__list button > *:not(.service-explorer__indicator) { position: relative; z-index: 1; }
+  .service-explorer__indicator { position: absolute; inset: 0; z-index: 0; background: var(--detail-bg); }
+  .service-explorer__list button.is-active { background: transparent; }
+  .services-home .service-explorer__list button.is-active { background: transparent; }
+  .services-home .service-explorer__indicator { background: #f6efdd; }
+
+  /* Photographic header inside the detail panel. */
+  .service-explorer__media { position: relative; aspect-ratio: 16 / 7; overflow: hidden; border-radius: var(--radius-sm); }
+  .service-explorer__media-frame { position: absolute; inset: 0; }
+  .service-explorer__media img { object-fit: cover; }
+
+  /* Body wrapper (needed for AnimatePresence) — restore the child selectors
+     that globals.css applied directly on __detail. */
+  .service-explorer__body .service-explorer__index { display: block; margin-top: 1.8rem; }
+  .service-explorer__detail h3 { margin-top: 1.4rem; }
+  .service-explorer__body > p:not(.service-explorer__note) { max-width: 54ch; margin-top: 1.5rem; color: var(--detail-muted); }
+  /* Detail panel sits on --detail-bg (inverted per theme), so the underline
+     must derive from --detail-text, not the page-level border tokens.
+     Extra block padding lifts the links toward a ~44px touch target. */
+  .service-explorer__body > a {
+    display: inline-block; margin-top: 1.6rem; padding: .4rem 0 .5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--detail-text), transparent 55%);
+  }
+}

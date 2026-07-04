@@ -6,3 +6,4 @@ node_modules
 *.tsbuildinfo
 .theme-frames
 theme.mp4
+.design

@@ -6,6 +6,9 @@ import { CustomCursor } from "@/components/effects/CustomCursor";
 import { CookieConsent } from "@/components/effects/CookieConsent";
 import { site } from "@/data/site";
 import "./globals.css";
+import "./styles/hero-v2.css";
+import "./styles/search-phone.css";
+import "./styles/craft-band.css";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });

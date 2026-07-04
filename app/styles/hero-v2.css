@@ -1,0 +1,108 @@
+/* Hero ecosystem v2 — real mini-UI cards instead of abstract chips. */
+@layer pages {
+  .ecosystem { container-type: inline-size; }
+
+  .eco2-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .eco2-lines path { fill: none; stroke: var(--accent); stroke-width: 1.3; }
+
+  .eco2-node { position: absolute; z-index: 4; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .eco2-node--site { left: 0%; top: 13%; transform: translate(calc(var(--ecosystem-x) * -15px), calc(var(--ecosystem-y) * -10px)) rotate(-5deg); }
+  .eco2-node--listing { right: -1%; top: 26%; transform: translate(calc(var(--ecosystem-x) * 14px), calc(var(--ecosystem-y) * 10px)) rotate(4deg); }
+  .eco2-node--review { right: 6%; bottom: 5%; transform: translate(calc(var(--ecosystem-x) * 11px), calc(var(--ecosystem-y) * 18px)) rotate(3deg); }
+  .eco2-node--form { left: 3%; bottom: 8%; transform: translate(calc(var(--ecosystem-x) * -12px), calc(var(--ecosystem-y) * 16px)) rotate(-4deg); }
+
+  .eco2-tag {
+    display: flex; align-items: baseline; gap: .45rem; margin: 0 0 .4rem .3rem;
+    text-transform: uppercase; letter-spacing: .12em; font-size: .55rem; color: var(--text-secondary);
+  }
+  .eco2-tag b { color: var(--accent-readable); font-weight: 700; }
+
+  .eco2-card {
+    overflow: hidden; border: 1px solid var(--border); border-radius: .8rem;
+    background: var(--background-elevated);
+    box-shadow: 0 16px 45px color-mix(in srgb, var(--text-primary), transparent 86%);
+  }
+
+  /* 01 Hemsida — mini browser */
+  .eco2-browser { width: clamp(8.8rem, 31cqw, 11.6rem); }
+  .eco2-browser__bar {
+    display: flex; align-items: center; gap: .26rem; padding: .4rem .5rem;
+    border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  .eco2-browser__bar i { width: .3rem; height: .3rem; border-radius: 50%; background: var(--border-strong); }
+  .eco2-browser__bar span {
+    margin-left: .3rem; flex: 1; min-width: 0; padding: .14rem .5rem; border-radius: 3rem;
+    background: var(--surface-soft); font-size: .5rem; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden;
+  }
+  .eco2-browser__view { position: relative; aspect-ratio: 16 / 11; }
+  .eco2-browser__view img { object-fit: cover; }
+  .eco2-browser__view::after {
+    content: ""; position: absolute; inset: 30% 0 0;
+    background: linear-gradient(transparent, rgba(12, 10, 6, .68));
+  }
+  .eco2-browser__view strong {
+    position: absolute; left: .55rem; right: .55rem; bottom: .45rem; z-index: 1;
+    color: #fff8ec; font-size: .62rem; line-height: 1.15; letter-spacing: -.015em; font-weight: 600;
+  }
+
+  /* 02 Google-profil — business listing */
+  .eco2-listing { display: flex; align-items: center; gap: .55rem; padding: .5rem .6rem .5rem .5rem; width: clamp(10rem, 34cqw, 12.6rem); }
+  .eco2-listing__thumb { position: relative; width: 2.6rem; height: 2.6rem; flex: none; border-radius: .5rem; overflow: hidden; }
+  .eco2-listing__thumb img { object-fit: cover; }
+  .eco2-listing__body { display: grid; gap: .14rem; min-width: 0; }
+  .eco2-listing__body strong { font-size: .66rem; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eco2-listing__body small { font-size: .52rem; color: var(--text-secondary); white-space: nowrap; }
+  .eco2-stars { font-size: .55rem; color: var(--text-secondary); white-space: nowrap; }
+  .eco2-stars i { font-style: normal; color: var(--accent); letter-spacing: .06em; }
+  .eco2-stars b { color: var(--text-primary); font-weight: 600; }
+
+  /* 03 Recensioner — review card */
+  .eco2-review { width: clamp(8.6rem, 30cqw, 10.8rem); padding: .6rem .65rem .55rem; }
+  .eco2-review__head { display: flex; align-items: center; gap: .45rem; margin-bottom: .4rem; }
+  .eco2-review__avatar { position: relative; width: 1.5rem; height: 1.5rem; flex: none; border-radius: 50%; overflow: hidden; }
+  .eco2-review__avatar img { object-fit: cover; }
+  .eco2-review p { margin: 0; font-family: var(--font-serif), Georgia, serif; font-size: .78rem; line-height: 1.25; color: var(--text-primary); }
+  .eco2-review small { display: block; margin-top: .32rem; font-size: .52rem; color: var(--text-secondary); }
+
+  /* 04 Offert — mini form */
+  .eco2-form { width: clamp(9.2rem, 31cqw, 11.4rem); padding: .55rem; display: grid; gap: .4rem; }
+  .eco2-form__row {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    padding: .36rem .5rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface);
+  }
+  .eco2-form__row small { display: block; font-size: .45rem; text-transform: uppercase; letter-spacing: .09em; color: var(--text-secondary); }
+  .eco2-form__row strong { display: block; font-size: .6rem; font-weight: 600; }
+  .eco2-form__row i {
+    flex: none; display: grid; place-items: center; width: .95rem; height: .95rem; border-radius: 50%;
+    font-style: normal; font-size: .55rem; color: var(--accent-readable);
+    background: color-mix(in srgb, var(--accent), transparent 75%);
+  }
+  .eco2-form__submit {
+    display: grid; place-items: center; padding: .48rem; border-radius: 3rem;
+    background: var(--text-primary); color: var(--background); font-size: .58rem; font-weight: 700;
+  }
+
+  /* Own caption class (not .ecosystem__caption) so globals' responsive layer can't fight repositioning. */
+  .eco2-caption {
+    position: absolute; left: 50%; bottom: 21%; transform: translateX(-50%); z-index: 5;
+    display: flex; align-items: center; gap: .55rem; white-space: nowrap;
+    padding: .45rem .85rem; border: 1px solid var(--border); border-radius: 3rem;
+    background: color-mix(in srgb, var(--background-elevated), transparent 10%);
+    backdrop-filter: blur(8px); font-size: .55rem;
+  }
+
+  /* Small widget (mobile): tighter corners, smaller cards, caption drops to the very bottom. */
+  @container (max-width: 460px) {
+    .eco2-browser { width: 8rem; }
+    .eco2-listing { width: 9rem; }
+    .eco2-review { width: 7.8rem; }
+    .eco2-form { width: 8.2rem; }
+    .eco2-review p { font-size: .7rem; }
+    .eco2-node--site { top: 11%; }
+    .eco2-node--listing { top: 30%; }
+    .eco2-node--review { right: 3%; bottom: 13%; }
+    .eco2-node--form { left: 2%; }
+    .eco2-caption { bottom: 1.5%; }
+  }
+}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { PointerEvent } from "react";
 import type { Project } from "@/types";
+import Image from "next/image";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const move = (event: PointerEvent<HTMLAnchorElement>) => {
@@ -43,12 +44,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             <b>↗</b>
           </div>
           <div className="project-card__viewport">
-            <iframe
-              src={project.liveUrl}
-              title={`Förhandsvisning av ${project.title}`}
-              loading="lazy"
-              tabIndex={-1}
-              aria-hidden="true"
+            <Image
+              src={`/images/posters/${project.slug}.jpg`}
+              alt={`Förhandsvisning av ${project.title}`}
+              fill
+              sizes="(max-width: 820px) 100vw, 720px"
+              className="poster-frame"
             />
           </div>
         </div>

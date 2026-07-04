@@ -1,9 +1,12 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { HeroEcosystem } from "@/components/home/HeroEcosystem";
+import { SearchPhone } from "@/components/home/SearchPhone";
+import { CraftBand } from "@/components/home/CraftBand";
 import { ServiceList } from "@/components/services/ServiceList";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { MagneticLink } from "@/components/ui/MagneticLink";
-import { Reveal } from "@/components/ui/Reveal";
+import { Reveal, Stagger, StaggerItem, MaskLines } from "@/components/ui/motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Accordion } from "@/components/ui/Accordion";
 import { faqs, processSteps, trustPoints } from "@/data/site";
@@ -43,17 +46,7 @@ export default function Home() {
           <h2>Bra företag förlorar kunder <em>innan telefonen ens ringer.</em></h2>
         </Reveal>
         <div className="problem__grid">
-          <div className="problem__meter">
-            <div className="problem__phone">
-              <div className="search-ui">
-                <span>Google</span>
-                <div>elektriker nära mig <b>×</b></div>
-                <small>Tre företag hittades</small>
-              </div>
-              <div className="search-result search-result--muted"><i /><span><b>Okänd firma</b><small>Inga bilder · otydliga tider</small></span></div>
-              <div className="search-result"><i /><span><b>Ett tydligt alternativ</b><small>Webbplats · 4,8 ★ · Ring</small></span></div>
-            </div>
-          </div>
+          <SearchPhone />
           <div className="problem__copy">
             <p className="lead">Ni kan göra ett utmärkt jobb och ändå väljas bort på trettio sekunder.</p>
             <div className="problem__list">
@@ -86,18 +79,20 @@ export default function Home() {
           <div><SectionLabel index="03">Paket</SectionLabel><h2>Begripliga priser. <em>Synliga gränser.</em></h2></div>
           <p>Vi visar återkommande kostnader separat och berättar vad som påverkar slutpriset. Alla priser är exklusive moms.</p>
         </Reveal>
-        <div className="package-peek">
+        <Stagger className="package-peek" gap={0.12}>
           {packages.slice(0, 3).map((item, index) => (
-            <Link href="/paket" className={item.label ? "is-featured" : ""} key={item.slug}>
-              <span>0{index + 1}</span>
-              {item.label && <small>{item.label}</small>}
-              <h3>{item.title}</h3>
-              <p>{item.bestFor}</p>
-              <strong>{item.price}</strong>
-              <i>Se innehåll ↗</i>
-            </Link>
+            <StaggerItem variant="scale" key={item.slug}>
+              <Link href="/paket" className={item.label ? "is-featured" : ""}>
+                <span>0{index + 1}</span>
+                {item.label && <small>{item.label}</small>}
+                <h3>{item.title}</h3>
+                <p>{item.bestFor}</p>
+                <strong>{item.price}</strong>
+                <i>Se innehåll ↗</i>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       <section className="projects-home section">
@@ -111,6 +106,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CraftBand />
 
       <section id="process" className="process shell section">
         <Reveal className="section-intro">
@@ -141,9 +138,15 @@ export default function Home() {
       </section>
 
       <section className="closing shell">
-        <p>Det börjar inte med teknik.</p>
-        <h2>Det börjar med vad kunden behöver <em>förstå</em> för att välja er.</h2>
-        <MagneticLink href="/kontakt">Berätta vad ni vill förbättra</MagneticLink>
+        <Reveal variant="fade"><p>Det börjar inte med teknik.</p></Reveal>
+        <MaskLines
+          lines={[
+            <Fragment key="1">Det börjar med vad</Fragment>,
+            <Fragment key="2">kunden behöver <em>förstå</em></Fragment>,
+            <Fragment key="3">för att välja er.</Fragment>,
+          ]}
+        />
+        <Reveal variant="fade" delay={0.35}><MagneticLink href="/kontakt">Berätta vad ni vill förbättra</MagneticLink></Reveal>
       </section>
     </>
   );

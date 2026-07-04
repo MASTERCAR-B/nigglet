@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { PosterFrame } from "@/components/projects/PosterFrame";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -38,7 +39,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Öppna ${project.title} i ny flik`}>↗</a>
           </div>
           <div className="case__viewport">
-            <iframe src={project.liveUrl} title={`Live-demo: ${project.title}`} loading="lazy" />
+            <PosterFrame src={project.liveUrl} poster={`/images/posters/${project.slug}.jpg`} title={`Live-demo: ${project.title}`} />
           </div>
         </div>
       </div>
